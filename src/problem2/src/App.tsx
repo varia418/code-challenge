@@ -18,20 +18,31 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "./components/ui/select";
+import { useEffect, useMemo, useState } from "react";
 
 const formSchema = z.object({
-	sourceToken: z.string().min(1, "Please select a token").max(4),
+	sourceToken: z.string().min(1),
 	sourceAmount: z.number().min(0.0001),
-	destinationToken: z.string().min(1, "Please select a token").max(4),
+	destinationToken: z.string().min(1),
 	destinationAmount: z.number().min(0.0001),
 });
 
+interface TokenPrice {
+	currency: string;
+	price: number;
+	date: Date;
+}
+
 function App() {
+	const [tokenPrices, setTokenPrices] = useState<TokenPrice[]>([]);
+	const tokens = useMemo(
+		() => tokenPrices.map((tp) => tp.currency),
+		[tokenPrices]
+	);
+
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
-			sourceToken: "ETH",
-			destinationToken: "DAI",
 			sourceAmount: 0,
 			destinationAmount: 0,
 		},
@@ -40,6 +51,34 @@ function App() {
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		console.log(values);
 	}
+
+	useEffect(() => {
+		async function fetchTokenPrices() {
+			try {
+				const response = await fetch(
+					"https://interview.switcheo.com/prices.json"
+				);
+				const data = await response.json();
+				// deduplicate tokens, keep latest by date
+				const deduped: { [key: string]: TokenPrice } = {};
+				data.forEach((tp: TokenPrice) => {
+					if (
+						!deduped[tp.currency] ||
+						new Date(tp.date) > new Date(deduped[tp.currency].date)
+					) {
+						deduped[tp.currency] = tp;
+					}
+				});
+
+				const uniqueData = Object.values(deduped);
+				setTokenPrices(uniqueData);
+			} catch (error) {
+				console.error("Error fetching token prices:", error);
+			}
+		}
+
+		fetchTokenPrices();
+	}, []);
 
 	return (
 		<div className="container mx-auto bg-slate-500 flex flex-col items-center min-h-screen p-4">
@@ -62,7 +101,9 @@ function App() {
 												type="number"
 												{...field}
 												onChange={(e) =>
-													field.onChange(e.target.valueAsNumber)
+													field.onChange(
+														e.target.valueAsNumber
+													)
 												}
 											/>
 										</FormControl>
@@ -84,15 +125,14 @@ function App() {
 													<SelectValue />
 												</SelectTrigger>
 												<SelectContent>
-													<SelectItem value="ETH">
-														ETH
-													</SelectItem>
-													<SelectItem value="DAI">
-														DAI
-													</SelectItem>
-													<SelectItem value="USDC">
-														USDC
-													</SelectItem>
+													{tokens.map((token) => (
+														<SelectItem
+															key={token}
+															value={token}
+														>
+															{token}
+														</SelectItem>
+													))}
 												</SelectContent>
 											</Select>
 										</FormControl>
@@ -115,7 +155,9 @@ function App() {
 												type="number"
 												{...field}
 												onChange={(e) =>
-													field.onChange(e.target.valueAsNumber)
+													field.onChange(
+														e.target.valueAsNumber
+													)
 												}
 											/>
 										</FormControl>
@@ -137,15 +179,14 @@ function App() {
 													<SelectValue />
 												</SelectTrigger>
 												<SelectContent>
-													<SelectItem value="ETH">
-														ETH
-													</SelectItem>
-													<SelectItem value="DAI">
-														DAI
-													</SelectItem>
-													<SelectItem value="USDC">
-														USDC
-													</SelectItem>
+													{tokens.map((token) => (
+														<SelectItem
+															key={token}
+															value={token}
+														>
+															{token}
+														</SelectItem>
+													))}
 												</SelectContent>
 											</Select>
 										</FormControl>
