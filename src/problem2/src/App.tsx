@@ -48,23 +48,16 @@ function App() {
 		},
 	});
 
-	const { watch } = form;
+	const { watch, reset, setValue } = form;
 	const { sourceAmount, sourceToken, destinationToken } = watch();
-
-	const sourcePrice = tokenPrices.find(
-		(tp) => tp.currency === sourceToken
-	)?.price;
-
-	const destinationPrice = tokenPrices.find(
-		(tp) => tp.currency === destinationToken
-	)?.price;
-	const convertedAmount =
-		sourcePrice && destinationPrice
-			? (sourceAmount * sourcePrice) / destinationPrice
-			: 0;
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		console.log("🚀 ~ onSubmit ~ values:", values);
+		reset({
+			...values,
+			sourceAmount: 0,
+			destinationAmount: 0,
+		});
 	}
 
 	useEffect(() => {
@@ -95,6 +88,21 @@ function App() {
 
 		fetchTokenPrices();
 	}, []);
+
+	useEffect(() => {
+		const sourcePrice = tokenPrices.find(
+			(tp) => tp.currency === sourceToken
+		)?.price;
+		const destinationPrice = tokenPrices.find(
+			(tp) => tp.currency === destinationToken
+		)?.price;
+		const convertedAmount =
+			sourcePrice && destinationPrice
+				? (sourceAmount * sourcePrice) / destinationPrice
+				: 0;
+
+		setValue("destinationAmount", convertedAmount);
+	}, [setValue, sourceAmount, sourceToken, destinationToken, tokenPrices]);
 
 	return (
 		<div className="container mx-auto bg-slate-500 flex flex-col items-center min-h-screen p-4">
@@ -169,11 +177,7 @@ function App() {
 								render={({ field }) => (
 									<FormItem className="flex-1">
 										<FormControl>
-											<Input
-												type="number"
-												{...field}
-												value={convertedAmount}
-											/>
+											<Input type="number" {...field} />
 										</FormControl>
 										<FormMessage />
 									</FormItem>
