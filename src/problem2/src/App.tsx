@@ -51,7 +51,7 @@ function App() {
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		console.log("🚀 ~ onSubmit ~ values:", values);
-        toast.success("Swap confirmed!");
+		toast.success("Swap confirmed!");
 		reset({
 			...values,
 			sourceAmount: 0,
@@ -142,15 +142,17 @@ function App() {
 	]);
 
 	return (
-		<div className="container mx-auto bg-slate-500 flex flex-col items-center min-h-screen p-4">
-			<h1 className="text-2xl font-bold mb-4">Token Swap</h1>
+		<main className="text-foreground flex flex-col items-center min-h-screen p-4">
+			<h1 className="text-4xl font-bold mb-4">Token Swap</h1>
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex flex-col gap-4 w-full max-w-md bg-white p-6 rounded-lg shadow-lg"
+					className="flex flex-col gap-4 w-full bg-background max-w-md border rounded-lg shadow-lg p-6"
 				>
 					<div className="w-full">
-						<FormLabel>From</FormLabel>
+						<FormLabel className="text-lg font-semibold">
+							From
+						</FormLabel>
 						<div className="flex gap-2 mt-2">
 							<FormField
 								control={form.control}
@@ -209,13 +211,16 @@ function App() {
 					<Button
 						variant="outline"
 						type="button"
-						className="self-center"
+						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180"
+						size="icon"
 						onClick={swapCurrencies}
 					>
 						<ArrowDownUp />
 					</Button>
 					<div>
-						<FormLabel>To</FormLabel>
+						<FormLabel className="text-lg font-semibold">
+							To
+						</FormLabel>
 						<div className="flex gap-2 mt-2">
 							<FormField
 								control={form.control}
@@ -274,7 +279,7 @@ function App() {
 					<Button type="submit">Confirm Swap</Button>
 				</form>
 			</Form>
-		</div>
+		</main>
 	);
 }
 
