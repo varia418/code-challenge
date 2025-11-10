@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDownUp } from "lucide-react";
 import Combobox from "./components/ComboBox";
+import { toast } from "sonner";
 
 const formSchema = z.object({
 	sourceToken: z.string().min(1),
@@ -50,6 +51,7 @@ function App() {
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		console.log("🚀 ~ onSubmit ~ values:", values);
+        toast.success("Swap confirmed!");
 		reset({
 			...values,
 			sourceAmount: 0,
