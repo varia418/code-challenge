@@ -36,6 +36,10 @@ interface TokenPrice {
 
 function App() {
 	const [tokenPrices, setTokenPrices] = useState<TokenPrice[]>([]);
+	const [lastEditedField, setLastEditedField] = useState<
+		"source" | "destination" | null
+	>(null);
+
 	const tokens = useMemo(
 		() => tokenPrices.map((tp) => tp.currency),
 		[tokenPrices]
@@ -71,6 +75,12 @@ function App() {
 			sourceAmount: destinationAmount,
 			destinationAmount: sourceAmount,
 		});
+
+		if (lastEditedField) {
+			setLastEditedField(
+				lastEditedField === "source" ? "destination" : "source"
+			);
+		}
 	}
 
 	const convertPrice = useCallback(
@@ -118,6 +128,28 @@ function App() {
 		fetchTokenPrices();
 	}, []);
 
+	useEffect(() => {
+		if (lastEditedField === "source") {
+			setValue(
+				"destinationAmount",
+				convertPrice(sourceAmount, sourceToken, destinationToken)
+			);
+		} else if (lastEditedField === "destination") {
+			setValue(
+				"sourceAmount",
+				convertPrice(destinationAmount, destinationToken, sourceToken)
+			);
+		}
+	}, [
+		lastEditedField,
+		sourceAmount,
+		sourceToken,
+		destinationAmount,
+		destinationToken,
+		convertPrice,
+		setValue,
+	]);
+
 	return (
 		<div className="container mx-auto bg-slate-500 flex flex-col items-center min-h-screen p-4">
 			<h1 className="text-2xl font-bold mb-4">Token Swap</h1>
@@ -142,17 +174,8 @@ function App() {
 													field.onChange(
 														e.target.valueAsNumber
 													);
-
-													const convertedAmount =
-														convertPrice(
-															e.target
-																.valueAsNumber,
-															sourceToken,
-															destinationToken
-														);
-													setValue(
-														"destinationAmount",
-														convertedAmount
+													setLastEditedField(
+														"source"
 													);
 												}}
 											/>
@@ -170,17 +193,6 @@ function App() {
 											<Select
 												onValueChange={(e) => {
 													field.onChange(e);
-
-													const convertedAmount =
-														convertPrice(
-															sourceAmount,
-															e,
-															destinationToken
-														);
-													setValue(
-														"destinationAmount",
-														convertedAmount
-													);
 												}}
 												value={field.value}
 											>
@@ -229,18 +241,8 @@ function App() {
 													field.onChange(
 														e.target.valueAsNumber
 													);
-
-													const convertedAmount =
-														convertPrice(
-															e.target
-																.valueAsNumber,
-															destinationToken,
-															sourceToken
-														);
-
-													setValue(
-														"sourceAmount",
-														convertedAmount
+													setLastEditedField(
+														"destination"
 													);
 												}}
 											/>
@@ -258,17 +260,6 @@ function App() {
 											<Select
 												onValueChange={(e) => {
 													field.onChange(e);
-
-													const convertedAmount =
-														convertPrice(
-															sourceAmount,
-															sourceToken,
-															e
-														);
-													setValue(
-														"destinationAmount",
-														convertedAmount
-													);
 												}}
 												value={field.value}
 											>
