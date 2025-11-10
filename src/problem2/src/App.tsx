@@ -18,7 +18,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "./components/ui/select";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownUp } from "lucide-react";
 
 const formSchema = z.object({
@@ -46,13 +46,14 @@ function App() {
 		defaultValues: {
 			sourceAmount: 0,
 			destinationAmount: 0,
-            sourceToken: "ETH",
-            destinationToken: "USD",
+			sourceToken: "ETH",
+			destinationToken: "USD",
 		},
 	});
 
 	const { watch, reset, setValue } = form;
-	const { sourceAmount, sourceToken, destinationToken } = watch();
+	const { sourceAmount, sourceToken, destinationAmount, destinationToken } =
+		watch();
 
 	function onSubmit(values: z.infer<typeof formSchema>) {
 		console.log("🚀 ~ onSubmit ~ values:", values);
@@ -64,11 +65,29 @@ function App() {
 	}
 
 	function swapCurrencies() {
-		const currentSourceToken = form.getValues("sourceToken");
-		const currentDestinationToken = form.getValues("destinationToken");
-		form.setValue("sourceToken", currentDestinationToken);
-		form.setValue("destinationToken", currentSourceToken);
+		reset({
+			sourceToken: destinationToken,
+			destinationToken: sourceToken,
+			sourceAmount: destinationAmount,
+			destinationAmount: sourceAmount,
+		});
 	}
+
+	const convertPrice = useCallback(
+		(amount: number, fromToken: string, toToken: string) => {
+			const fromPrice = tokenPrices.find(
+				(tp) => tp.currency === fromToken
+			)?.price;
+			const toPrice = tokenPrices.find(
+				(tp) => tp.currency === toToken
+			)?.price;
+			if (fromPrice && toPrice) {
+				return (amount * fromPrice) / toPrice;
+			}
+			return 0;
+		},
+		[tokenPrices]
+	);
 
 	useEffect(() => {
 		async function fetchTokenPrices() {
@@ -99,21 +118,6 @@ function App() {
 		fetchTokenPrices();
 	}, []);
 
-	useEffect(() => {
-		const sourcePrice = tokenPrices.find(
-			(tp) => tp.currency === sourceToken
-		)?.price;
-		const destinationPrice = tokenPrices.find(
-			(tp) => tp.currency === destinationToken
-		)?.price;
-		const convertedAmount =
-			sourcePrice && destinationPrice
-				? (sourceAmount * sourcePrice) / destinationPrice
-				: 0;
-
-		setValue("destinationAmount", convertedAmount);
-	}, [setValue, sourceAmount, sourceToken, destinationToken, tokenPrices]);
-
 	return (
 		<div className="container mx-auto bg-slate-500 flex flex-col items-center min-h-screen p-4">
 			<h1 className="text-2xl font-bold mb-4">Token Swap</h1>
@@ -138,6 +142,18 @@ function App() {
 													field.onChange(
 														e.target.valueAsNumber
 													);
+
+													const convertedAmount =
+														convertPrice(
+															e.target
+																.valueAsNumber,
+															sourceToken,
+															destinationToken
+														);
+													setValue(
+														"destinationAmount",
+														convertedAmount
+													);
 												}}
 											/>
 										</FormControl>
@@ -154,6 +170,17 @@ function App() {
 											<Select
 												onValueChange={(e) => {
 													field.onChange(e);
+
+													const convertedAmount =
+														convertPrice(
+															sourceAmount,
+															e,
+															destinationToken
+														);
+													setValue(
+														"destinationAmount",
+														convertedAmount
+													);
 												}}
 												value={field.value}
 											>
@@ -178,7 +205,12 @@ function App() {
 							/>
 						</div>
 					</div>
-					<Button variant="outline" type="button" className="self-center" onClick={swapCurrencies}>
+					<Button
+						variant="outline"
+						type="button"
+						className="self-center"
+						onClick={swapCurrencies}
+					>
 						<ArrowDownUp />
 					</Button>
 					<div>
@@ -190,7 +222,28 @@ function App() {
 								render={({ field }) => (
 									<FormItem className="flex-1">
 										<FormControl>
-											<Input type="number" {...field} />
+											<Input
+												type="number"
+												{...field}
+												onChange={(e) => {
+													field.onChange(
+														e.target.valueAsNumber
+													);
+
+													const convertedAmount =
+														convertPrice(
+															e.target
+																.valueAsNumber,
+															destinationToken,
+															sourceToken
+														);
+
+													setValue(
+														"sourceAmount",
+														convertedAmount
+													);
+												}}
+											/>
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -205,6 +258,17 @@ function App() {
 											<Select
 												onValueChange={(e) => {
 													field.onChange(e);
+
+													const convertedAmount =
+														convertPrice(
+															sourceAmount,
+															sourceToken,
+															e
+														);
+													setValue(
+														"destinationAmount",
+														convertedAmount
+													);
 												}}
 												value={field.value}
 											>
