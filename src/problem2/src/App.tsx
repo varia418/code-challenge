@@ -11,15 +11,9 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select } from "@radix-ui/react-select";
-import {
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "./components/ui/select";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowDownUp } from "lucide-react";
+import Combobox from "./components/ComboBox";
 
 const formSchema = z.object({
 	sourceToken: z.string().min(1),
@@ -39,11 +33,6 @@ function App() {
 	const [lastEditedField, setLastEditedField] = useState<
 		"source" | "destination" | null
 	>(null);
-
-	const tokens = useMemo(
-		() => tokenPrices.map((tp) => tp.currency),
-		[tokenPrices]
-	);
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -190,26 +179,16 @@ function App() {
 								render={({ field }) => (
 									<FormItem>
 										<FormControl>
-											<Select
-												onValueChange={(e) => {
-													field.onChange(e);
-												}}
-												value={field.value}
-											>
-												<SelectTrigger className="w-[100px]">
-													<SelectValue />
-												</SelectTrigger>
-												<SelectContent>
-													{tokens.map((token) => (
-														<SelectItem
-															key={token}
-															value={token}
-														>
-															{token}
-														</SelectItem>
-													))}
-												</SelectContent>
-											</Select>
+											<Combobox
+												items={tokenPrices.map(
+													(tp) => ({
+														label: tp.currency,
+														value: tp.currency,
+													})
+												)}
+                                                value={field.value}
+												onChange={field.onChange}
+											/>
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -257,26 +236,16 @@ function App() {
 								render={({ field }) => (
 									<FormItem>
 										<FormControl>
-											<Select
-												onValueChange={(e) => {
-													field.onChange(e);
-												}}
-												value={field.value}
-											>
-												<SelectTrigger className="w-[100px]">
-													<SelectValue />
-												</SelectTrigger>
-												<SelectContent>
-													{tokens.map((token) => (
-														<SelectItem
-															key={token}
-															value={token}
-														>
-															{token}
-														</SelectItem>
-													))}
-												</SelectContent>
-											</Select>
+											<Combobox
+												items={tokenPrices.map(
+													(tp) => ({
+														label: tp.currency,
+														value: tp.currency,
+													})
+												)}
+                                                value={field.value}
+												onChange={field.onChange}
+											/>
 										</FormControl>
 										<FormMessage />
 									</FormItem>
