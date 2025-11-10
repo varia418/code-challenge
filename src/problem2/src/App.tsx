@@ -19,6 +19,7 @@ import {
 	SelectValue,
 } from "./components/ui/select";
 import { useEffect, useMemo, useState } from "react";
+import { ArrowDownUp } from "lucide-react";
 
 const formSchema = z.object({
 	sourceToken: z.string().min(1),
@@ -45,6 +46,8 @@ function App() {
 		defaultValues: {
 			sourceAmount: 0,
 			destinationAmount: 0,
+            sourceToken: "ETH",
+            destinationToken: "USD",
 		},
 	});
 
@@ -58,6 +61,13 @@ function App() {
 			sourceAmount: 0,
 			destinationAmount: 0,
 		});
+	}
+
+	function swapCurrencies() {
+		const currentSourceToken = form.getValues("sourceToken");
+		const currentDestinationToken = form.getValues("destinationToken");
+		form.setValue("sourceToken", currentDestinationToken);
+		form.setValue("destinationToken", currentSourceToken);
 	}
 
 	useEffect(() => {
@@ -168,6 +178,9 @@ function App() {
 							/>
 						</div>
 					</div>
+					<Button variant="outline" type="button" className="self-center" onClick={swapCurrencies}>
+						<ArrowDownUp />
+					</Button>
 					<div>
 						<FormLabel>To</FormLabel>
 						<div className="flex gap-2 mt-2">
