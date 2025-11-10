@@ -184,9 +184,17 @@ function App() {
 													(tp) => ({
 														label: tp.currency,
 														value: tp.currency,
+														icon: (
+															<img
+																src={`/tokens/${tp.currency}.svg`}
+																alt=""
+																width={16}
+																height={16}
+															/>
+														),
 													})
 												)}
-                                                value={field.value}
+												value={field.value}
 												onChange={field.onChange}
 											/>
 										</FormControl>
@@ -241,9 +249,17 @@ function App() {
 													(tp) => ({
 														label: tp.currency,
 														value: tp.currency,
+														icon: (
+															<img
+																src={`/tokens/${tp.currency}.svg`}
+																alt=""
+																width={16}
+																height={16}
+															/>
+														),
 													})
 												)}
-                                                value={field.value}
+												value={field.value}
 												onChange={field.onChange}
 											/>
 										</FormControl>

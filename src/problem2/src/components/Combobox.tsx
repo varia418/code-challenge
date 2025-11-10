@@ -20,13 +20,14 @@ import {
 } from "@/components/ui/popover";
 
 interface ComboboxProps {
-	items: { value: string; label: string }[];
+	items: { value: string; label: string; icon?: React.ReactNode }[];
 	value: string;
 	onChange: (value: string) => void;
 }
 
 export default function Combobox({ items, value, onChange }: ComboboxProps) {
 	const [open, setOpen] = React.useState(false);
+	const selectedItem = items.find((item) => item.value === value);
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
@@ -37,9 +38,8 @@ export default function Combobox({ items, value, onChange }: ComboboxProps) {
 					aria-expanded={open}
 					className="w-[200px] justify-between"
 				>
-					{value
-						? items.find((item) => item.value === value)?.label
-						: "Select item..."}
+					{selectedItem && selectedItem?.icon}
+					{selectedItem ? selectedItem.label : "Select item..."}
 					<ChevronsUpDown className="opacity-50" />
 				</Button>
 			</PopoverTrigger>
@@ -61,6 +61,7 @@ export default function Combobox({ items, value, onChange }: ComboboxProps) {
 										setOpen(false);
 									}}
 								>
+                                    {item.icon}
 									{item.label}
 									<Check
 										className={cn(
