@@ -22,9 +22,9 @@ import { useEffect, useMemo, useState } from "react";
 
 const formSchema = z.object({
 	sourceToken: z.string().min(1),
-	sourceAmount: z.number().min(0.0001),
+	sourceAmount: z.number().min(0),
 	destinationToken: z.string().min(1),
-	destinationAmount: z.number().min(0.0001),
+	destinationAmount: z.number().min(0),
 });
 
 interface TokenPrice {
@@ -48,8 +48,23 @@ function App() {
 		},
 	});
 
+	const { watch } = form;
+	const { sourceAmount, sourceToken, destinationToken } = watch();
+
+	const sourcePrice = tokenPrices.find(
+		(tp) => tp.currency === sourceToken
+	)?.price;
+
+	const destinationPrice = tokenPrices.find(
+		(tp) => tp.currency === destinationToken
+	)?.price;
+	const convertedAmount =
+		sourcePrice && destinationPrice
+			? (sourceAmount * sourcePrice) / destinationPrice
+			: 0;
+
 	function onSubmit(values: z.infer<typeof formSchema>) {
-		console.log(values);
+		console.log("🚀 ~ onSubmit ~ values:", values);
 	}
 
 	useEffect(() => {
@@ -59,6 +74,7 @@ function App() {
 					"https://interview.switcheo.com/prices.json"
 				);
 				const data = await response.json();
+
 				// deduplicate tokens, keep latest by date
 				const deduped: { [key: string]: TokenPrice } = {};
 				data.forEach((tp: TokenPrice) => {
@@ -100,11 +116,11 @@ function App() {
 											<Input
 												type="number"
 												{...field}
-												onChange={(e) =>
+												onChange={(e) => {
 													field.onChange(
 														e.target.valueAsNumber
-													)
-												}
+													);
+												}}
 											/>
 										</FormControl>
 										<FormMessage />
@@ -118,7 +134,9 @@ function App() {
 									<FormItem>
 										<FormControl>
 											<Select
-												onValueChange={field.onChange}
+												onValueChange={(e) => {
+													field.onChange(e);
+												}}
 												value={field.value}
 											>
 												<SelectTrigger className="w-[100px]">
@@ -154,11 +172,7 @@ function App() {
 											<Input
 												type="number"
 												{...field}
-												onChange={(e) =>
-													field.onChange(
-														e.target.valueAsNumber
-													)
-												}
+												value={convertedAmount}
 											/>
 										</FormControl>
 										<FormMessage />
@@ -172,7 +186,9 @@ function App() {
 									<FormItem>
 										<FormControl>
 											<Select
-												onValueChange={field.onChange}
+												onValueChange={(e) => {
+													field.onChange(e);
+												}}
 												value={field.value}
 											>
 												<SelectTrigger className="w-[100px]">
