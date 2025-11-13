@@ -155,7 +155,7 @@ function App() {
 
 	return (
 		<main className="text-foreground flex flex-col items-center justify-center min-h-screen p-4 bg-gray-900">
-			<h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-8">
+			<h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-purple-400 to-pink-600 mb-8">
 				Token Swap
 			</h1>
 			<Form {...form}>
@@ -302,7 +302,7 @@ function App() {
 					</div>
 					<Button
 						type="submit"
-						className="w-full bg-gradient-to-r from-purple-400 to-pink-600 hover:from-purple-500 hover:to-pink-700 text-white py-3 font-semibold transition-all duration-300 rounded-lg text-lg"
+						className="w-full bg-linear-to-r from-purple-400 to-pink-600 hover:from-purple-500 hover:to-pink-700 text-white py-3 font-semibold transition-all duration-300 rounded-lg text-lg"
 					>
 						Confirm Swap
 					</Button>
