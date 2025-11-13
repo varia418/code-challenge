@@ -142,15 +142,15 @@ function App() {
 	]);
 
 	return (
-		<main className="text-foreground flex flex-col items-center min-h-screen p-4">
-			<h1 className="text-4xl font-bold mb-4">Token Swap</h1>
+		<main className="text-foreground flex flex-col items-center justify-center min-h-screen p-4 bg-gray-900">
+			<h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-8">Token Swap</h1>
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex flex-col gap-4 w-full bg-background max-w-md border rounded-lg shadow-lg p-6"
+					className="flex flex-col gap-4 w-full bg-gray-800 max-w-md rounded-xl shadow-2xl p-8 border border-gray-700"
 				>
 					<div className="w-full">
-						<FormLabel className="text-lg font-semibold">
+						<FormLabel className="text-lg font-semibold text-gray-200">
 							From
 						</FormLabel>
 						<div className="flex gap-2 mt-2">
@@ -211,14 +211,14 @@ function App() {
 					<Button
 						variant="outline"
 						type="button"
-						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180"
+						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180 rounded-full w-12 h-12 flex items-center justify-center bg-gray-700 text-white border-gray-600 hover:bg-gray-600"
 						size="icon"
 						onClick={swapCurrencies}
 					>
 						<ArrowDownUp />
 					</Button>
 					<div>
-						<FormLabel className="text-lg font-semibold">
+						<FormLabel className="text-lg font-semibold text-gray-200">
 							To
 						</FormLabel>
 						<div className="flex gap-2 mt-2">
@@ -278,7 +278,7 @@ function App() {
 					</div>
 					<Button
 						type="submit"
-						className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 text-white py-3 font-semibold transition-all"
+						className="w-full bg-gradient-to-r from-purple-400 to-pink-600 hover:from-purple-500 hover:to-pink-700 text-white py-3 font-semibold transition-all duration-300 rounded-lg text-lg"
 					>
 						Confirm Swap
 					</Button>
