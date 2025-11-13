@@ -177,35 +177,37 @@ function App() {
 									</FormItem>
 								)}
 							/>
-							<FormField
-								control={form.control}
-								name="sourceToken"
-								render={({ field }) => (
-									<FormItem>
-										<FormControl>
-											<Combobox
-												items={tokenPrices.map(
-													(tp) => ({
-														label: tp.currency,
-														value: tp.currency,
-														icon: (
-															<img
-																src={`/tokens/${tp.currency}.svg`}
-																alt=""
-																width={16}
-																height={16}
-															/>
-														),
-													})
-												)}
-												value={field.value}
-												onChange={field.onChange}
-											/>
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
+							             <FormField
+											control={form.control}
+											name="sourceToken"
+											render={({ field }) => (
+												<FormItem>
+													<FormControl>
+														<Combobox
+															items={tokenPrices.map(
+																(tp) => ({
+																	label: tp.currency,
+																	value: tp.currency,
+																	icon: (
+																		<img
+																			src={`/tokens/${tp.currency}.svg`}
+																			alt=""
+																			width={16}
+																			height={16}
+																		/>
+																	),
+																})
+															)}
+															value={field.value}
+															onChange={field.onChange}
+															commandClassName="bg-gray-700 text-gray-200"
+															triggerClassName="bg-gray-800 text-gray-200 border-gray-600 hover:bg-gray-700 hover:text-gray-200"
+															commandItemClassName="data-[selected=true]:bg-gray-600 data-[selected=true]:text-gray-50 hover:bg-gray-600"
+														/>
+													</FormControl>
+													<FormMessage />
+												</FormItem>
+											)}							/>
 						</div>
 					</div>
 					<Button
@@ -268,6 +270,9 @@ function App() {
 												)}
 												value={field.value}
 												onChange={field.onChange}
+												commandClassName="bg-gray-700 text-gray-200"
+												triggerClassName="bg-gray-800 text-gray-200 border-gray-600 hover:bg-gray-700 hover:text-gray-200"
+												commandItemClassName="data-[selected=true]:bg-gray-600 data-[selected=true]:text-gray-50 hover:bg-gray-600"
 											/>
 										</FormControl>
 										<FormMessage />

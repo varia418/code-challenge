@@ -23,9 +23,19 @@ interface ComboboxProps {
 	items: { value: string; label: string; icon?: React.ReactNode }[];
 	value: string;
 	onChange: (value: string) => void;
+	commandClassName?: string;
+	triggerClassName?: string;
+	commandItemClassName?: string;
 }
 
-export default function Combobox({ items, value, onChange }: ComboboxProps) {
+export default function Combobox({
+	items,
+	value,
+	onChange,
+	commandClassName,
+	triggerClassName,
+	commandItemClassName,
+}: ComboboxProps) {
 	const [open, setOpen] = React.useState(false);
 	const selectedItem = items.find((item) => item.value === value);
 
@@ -36,7 +46,7 @@ export default function Combobox({ items, value, onChange }: ComboboxProps) {
 					variant="outline"
 					role="combobox"
 					aria-expanded={open}
-					className="w-[200px] justify-between"
+					className={cn("w-[200px] justify-between", triggerClassName)}
 				>
 					{selectedItem && selectedItem?.icon}
 					{selectedItem ? selectedItem.label : "Select item..."}
@@ -44,7 +54,7 @@ export default function Combobox({ items, value, onChange }: ComboboxProps) {
 				</Button>
 			</PopoverTrigger>
 			<PopoverContent className="w-[200px] p-0">
-				<Command>
+				<Command className={commandClassName}>
 					<CommandInput
 						placeholder="Search item..."
 						className="h-9"
@@ -60,8 +70,9 @@ export default function Combobox({ items, value, onChange }: ComboboxProps) {
 										onChange(currentValue);
 										setOpen(false);
 									}}
+									className={commandItemClassName}
 								>
-                                    {item.icon}
+									{item.icon}
 									{item.label}
 									<Check
 										className={cn(
