@@ -11,7 +11,7 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDownUp } from "lucide-react";
 import Combobox from "./components/Combobox";
 import GlobalLoader from "./components/GlobalLoader";
@@ -36,6 +36,23 @@ function App() {
 		"source" | "destination" | null
 	>(null);
 	const [loading, setLoading] = useState(false);
+
+	const tokenList = useMemo(
+		() =>
+			tokenPrices.map((tp) => ({
+				label: tp.currency,
+				value: tp.currency,
+				icon: (
+					<img
+						src={`/tokens/${tp.currency}.svg`}
+						alt=""
+						width={16}
+						height={16}
+					/>
+				),
+			})),
+		[tokenPrices]
+	);
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -202,19 +219,10 @@ function App() {
 									<FormItem>
 										<FormControl>
 											<Combobox
-												items={tokenPrices.map(
-													(tp) => ({
-														label: tp.currency,
-														value: tp.currency,
-														icon: (
-															<img
-																src={`/tokens/${tp.currency}.svg`}
-																alt=""
-																width={16}
-																height={16}
-															/>
-														),
-													})
+												items={tokenList.filter(
+													(token) =>
+														token.value !==
+														destinationToken
 												)}
 												value={field.value}
 												onChange={field.onChange}
@@ -275,19 +283,10 @@ function App() {
 									<FormItem>
 										<FormControl>
 											<Combobox
-												items={tokenPrices.map(
-													(tp) => ({
-														label: tp.currency,
-														value: tp.currency,
-														icon: (
-															<img
-																src={`/tokens/${tp.currency}.svg`}
-																alt=""
-																width={16}
-																height={16}
-															/>
-														),
-													})
+												items={tokenList.filter(
+													(token) =>
+														token.value !==
+														sourceToken
 												)}
 												value={field.value}
 												onChange={field.onChange}
