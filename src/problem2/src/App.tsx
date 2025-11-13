@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDownUp } from "lucide-react";
 import Combobox from "./components/Combobox";
+import GlobalLoader from "./components/GlobalLoader";
 import { toast } from "sonner";
 
 const formSchema = z.object({
@@ -34,6 +35,7 @@ function App() {
 	const [lastEditedField, setLastEditedField] = useState<
 		"source" | "destination" | null
 	>(null);
+	const [loading, setLoading] = useState(false);
 
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
@@ -93,6 +95,8 @@ function App() {
 	useEffect(() => {
 		async function fetchTokenPrices() {
 			try {
+				setLoading(true);
+				await new Promise((resolve) => setTimeout(resolve, 1000)); // simulate network delay
 				const response = await fetch(
 					"https://interview.switcheo.com/prices.json"
 				);
@@ -113,6 +117,8 @@ function App() {
 				setTokenPrices(uniqueData);
 			} catch (error) {
 				console.error("Error fetching token prices:", error);
+			} finally {
+				setLoading(false);
 			}
 		}
 
@@ -302,6 +308,7 @@ function App() {
 					</Button>
 				</form>
 			</Form>
+			{loading && <GlobalLoader />}
 		</main>
 	);
 }
