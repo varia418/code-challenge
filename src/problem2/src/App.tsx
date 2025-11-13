@@ -42,8 +42,8 @@ function App() {
 		defaultValues: {
 			sourceAmount: 0,
 			destinationAmount: 0,
-			sourceToken: "ETH",
-			destinationToken: "USD",
+			sourceToken: "",
+			destinationToken: "",
 		},
 	});
 
@@ -115,6 +115,8 @@ function App() {
 
 				const uniqueData = Object.values(deduped);
 				setTokenPrices(uniqueData);
+				setValue("sourceToken", uniqueData[0]?.currency);
+				setValue("destinationToken", uniqueData[1]?.currency);
 			} catch (error) {
 				console.error("Error fetching token prices:", error);
 			} finally {
@@ -123,6 +125,7 @@ function App() {
 		}
 
 		fetchTokenPrices();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {
