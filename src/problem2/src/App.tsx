@@ -143,11 +143,13 @@ function App() {
 
 	return (
 		<main className="text-foreground flex flex-col items-center justify-center min-h-screen p-4 bg-gray-900">
-			<h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-8">Token Swap</h1>
+			<h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-8">
+				Token Swap
+			</h1>
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex flex-col gap-4 w-full bg-gray-800 max-w-md rounded-xl shadow-2xl p-8 border border-gray-700"
+					className="flex flex-col gap-4 w-full bg-gray-800 max-w-md rounded-xl shadow-2xl p-8 border border-purple-500"
 				>
 					<div className="w-full">
 						<FormLabel className="text-lg font-semibold text-gray-200">
@@ -171,49 +173,52 @@ function App() {
 														"source"
 													);
 												}}
+												className="border-purple-500 focus-visible:border-purple-500 focus-visible:ring-purple-500"
 											/>
 										</FormControl>
 										<FormMessage />
 									</FormItem>
 								)}
 							/>
-							             <FormField
-											control={form.control}
-											name="sourceToken"
-											render={({ field }) => (
-												<FormItem>
-													<FormControl>
-														<Combobox
-															items={tokenPrices.map(
-																(tp) => ({
-																	label: tp.currency,
-																	value: tp.currency,
-																	icon: (
-																		<img
-																			src={`/tokens/${tp.currency}.svg`}
-																			alt=""
-																			width={16}
-																			height={16}
-																		/>
-																	),
-																})
-															)}
-															value={field.value}
-															onChange={field.onChange}
-															commandClassName="bg-gray-700 text-gray-200"
-															triggerClassName="bg-gray-800 text-gray-200 border-gray-600 hover:bg-gray-700 hover:text-gray-200"
-															commandItemClassName="data-[selected=true]:bg-gray-600 data-[selected=true]:text-gray-50 hover:bg-gray-600"
-														/>
-													</FormControl>
-													<FormMessage />
-												</FormItem>
-											)}							/>
+							<FormField
+								control={form.control}
+								name="sourceToken"
+								render={({ field }) => (
+									<FormItem>
+										<FormControl>
+											<Combobox
+												items={tokenPrices.map(
+													(tp) => ({
+														label: tp.currency,
+														value: tp.currency,
+														icon: (
+															<img
+																src={`/tokens/${tp.currency}.svg`}
+																alt=""
+																width={16}
+																height={16}
+															/>
+														),
+													})
+												)}
+												value={field.value}
+												onChange={field.onChange}
+												commandClassName="bg-gray-700 text-gray-200"
+												triggerClassName="bg-gray-800 text-gray-200 border-purple-500 hover:bg-gray-700 hover:text-gray-200"
+												commandItemClassName="data-[selected=true]:bg-gray-600 data-[selected=true]:text-gray-50 hover:bg-gray-600"
+												commandInputWrapperClassName="border-purple-500"
+											/>
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
 						</div>
 					</div>
 					<Button
 						variant="outline"
 						type="button"
-						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180 rounded-full w-12 h-12 flex items-center justify-center bg-gray-700 text-white border-gray-600 hover:bg-gray-600"
+						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180 rounded-full w-12 h-12 flex items-center justify-center bg-gray-700 text-white border-purple-500 hover:bg-gray-600"
 						size="icon"
 						onClick={swapCurrencies}
 					>
@@ -241,6 +246,7 @@ function App() {
 														"destination"
 													);
 												}}
+												className="border-purple-500 focus-visible:border-purple-500 focus-visible:ring-purple-500"
 											/>
 										</FormControl>
 										<FormMessage />
@@ -271,8 +277,9 @@ function App() {
 												value={field.value}
 												onChange={field.onChange}
 												commandClassName="bg-gray-700 text-gray-200"
-												triggerClassName="bg-gray-800 text-gray-200 border-gray-600 hover:bg-gray-700 hover:text-gray-200"
+												triggerClassName="bg-gray-800 text-gray-200 border-purple-500 hover:bg-gray-700 hover:text-gray-200"
 												commandItemClassName="data-[selected=true]:bg-gray-600 data-[selected=true]:text-gray-50 hover:bg-gray-600"
+												commandInputWrapperClassName="border-purple-500"
 											/>
 										</FormControl>
 										<FormMessage />

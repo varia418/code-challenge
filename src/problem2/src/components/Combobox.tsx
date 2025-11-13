@@ -26,6 +26,7 @@ interface ComboboxProps {
 	commandClassName?: string;
 	triggerClassName?: string;
 	commandItemClassName?: string;
+	commandInputWrapperClassName?: string;
 }
 
 export default function Combobox({
@@ -35,6 +36,7 @@ export default function Combobox({
 	commandClassName,
 	triggerClassName,
 	commandItemClassName,
+	commandInputWrapperClassName,
 }: ComboboxProps) {
 	const [open, setOpen] = React.useState(false);
 	const selectedItem = items.find((item) => item.value === value);
@@ -53,11 +55,12 @@ export default function Combobox({
 					<ChevronsUpDown className="opacity-50" />
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent className="w-[200px] p-0">
+			<PopoverContent className="w-[200px] p-0 border-purple-500">
 				<Command className={commandClassName}>
 					<CommandInput
 						placeholder="Search item..."
 						className="h-9"
+						wrapperClassName={commandInputWrapperClassName}
 					/>
 					<CommandList>
 						<CommandEmpty>No items found.</CommandEmpty>
