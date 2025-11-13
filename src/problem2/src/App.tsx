@@ -18,9 +18,9 @@ import { toast } from "sonner";
 
 const formSchema = z.object({
 	sourceToken: z.string().min(1),
-	sourceAmount: z.number().min(0),
+	sourceAmount: z.number().positive(),
 	destinationToken: z.string().min(1),
-	destinationAmount: z.number().min(0),
+	destinationAmount: z.number().positive(),
 });
 
 interface TokenPrice {
@@ -123,12 +123,18 @@ function App() {
 		if (lastEditedField === "source") {
 			setValue(
 				"destinationAmount",
-				convertPrice(sourceAmount, sourceToken, destinationToken)
+				convertPrice(sourceAmount, sourceToken, destinationToken),
+				{
+					shouldValidate: true,
+				}
 			);
 		} else if (lastEditedField === "destination") {
 			setValue(
 				"sourceAmount",
-				convertPrice(destinationAmount, destinationToken, sourceToken)
+				convertPrice(destinationAmount, destinationToken, sourceToken),
+				{
+					shouldValidate: true,
+				}
 			);
 		}
 	}, [
