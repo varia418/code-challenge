@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDownUp } from "lucide-react";
-import Combobox from "./components/ComboBox";
+import Combobox from "./components/Combobox";
 import { toast } from "sonner";
 
 const formSchema = z.object({
@@ -276,7 +276,12 @@ function App() {
 							/>
 						</div>
 					</div>
-					<Button type="submit">Confirm Swap</Button>
+					<Button
+						type="submit"
+						className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 text-white py-3 font-semibold transition-all"
+					>
+						Confirm Swap
+					</Button>
 				</form>
 			</Form>
 		</main>
