@@ -173,7 +173,7 @@ function App() {
 														"source"
 													);
 												}}
-												className="border-purple-500 focus-visible:border-purple-500 focus-visible:ring-purple-500"
+												className="border-purple-500 focus-visible:border-purple-500 focus-visible:ring-purple-500 text-white"
 											/>
 										</FormControl>
 										<FormMessage />
@@ -218,7 +218,7 @@ function App() {
 					<Button
 						variant="outline"
 						type="button"
-						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180 rounded-full w-12 h-12 flex items-center justify-center bg-gray-700 text-white border-purple-500 hover:bg-gray-600"
+						className="self-center transition-all duration-300 ease-in-out transform hover:rotate-180 rounded-full w-12 h-12 flex items-center justify-center bg-gray-700 text-white border-purple-500 hover:bg-gray-600 hover:text-white"
 						size="icon"
 						onClick={swapCurrencies}
 					>
@@ -246,7 +246,7 @@ function App() {
 														"destination"
 													);
 												}}
-												className="border-purple-500 focus-visible:border-purple-500 focus-visible:ring-purple-500"
+												className="border-purple-500 focus-visible:border-purple-500 focus-visible:ring-purple-500 text-white"
 											/>
 										</FormControl>
 										<FormMessage />
