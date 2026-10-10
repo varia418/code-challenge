@@ -225,7 +225,7 @@ function App() {
 														destinationToken
 												)}
 												value={field.value}
-												onChange={field.onChange}
+												onChange={(value) => setValue("sourceToken", value)}
 												commandClassName="bg-gray-700 text-gray-200"
 												triggerClassName="bg-gray-800 text-gray-200 border-purple-500 hover:bg-gray-700 hover:text-gray-200"
 												commandItemClassName="data-[selected=true]:bg-gray-600 data-[selected=true]:text-gray-50 hover:bg-gray-600"

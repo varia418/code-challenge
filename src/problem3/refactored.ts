@@ -28,7 +28,7 @@ const WalletPage = (props: Props) => {
 			})
 			.sort((lhs: WalletBalance, rhs: WalletBalance) => {
 				const leftPriority = prioritiesMap[lhs.currency] ?? -Infinity;
-				const rightPriority = prioritiesMap[rhs.currency] ?? -Infinity;
+				const rightPriority = prioritiesMap[rhs.currency] ?? -Infinity; 
 				return rightPriority - leftPriority;
 			});
 	}, [balances]);

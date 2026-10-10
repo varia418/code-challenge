@@ -38,14 +38,14 @@ const WalletPage: React.FC<Props> = (props: Props) => {
 	const sortedBalances = useMemo(() => {
 		return balances
 			.filter((balance: WalletBalance) => {
-                // balance.blockchain is a typo, should be balance.currency
+        // balance.blockchain is a typo, should be balance.currency
 				const balancePriority = getPriority(balance.blockchain);
 				// lhsPriority is probably a typo, should be balancePriority
 				// the 2 conditions can be combined for better readability
 				if (lhsPriority > -99) {
 					// probably incorrect filter logic
 					// the intent is likely to exclude balances with 
-                    // non-positive amounts, not include them
+          // non-positive amounts, not include them
 					if (balance.amount <= 0) {
 						return true;
 					}
@@ -53,7 +53,7 @@ const WalletPage: React.FC<Props> = (props: Props) => {
 				return false;
 			})
 			.sort((lhs: WalletBalance, rhs: WalletBalance) => {
-                // lhs.blockchain and rhs.blockchain are typos, should be currency
+        // lhs.blockchain and rhs.blockchain are typos, should be currency
 				const leftPriority = getPriority(lhs.blockchain);
 				const rightPriority = getPriority(rhs.blockchain);
 				// lacking the case when priorities are equal
